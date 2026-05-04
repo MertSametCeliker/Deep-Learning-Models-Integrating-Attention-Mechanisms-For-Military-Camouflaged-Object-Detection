@@ -17,7 +17,7 @@ Official companion repository for experiments on **camouflaged military object d
 
 This work addresses **detection and pixel-wise segmentation** of **military camouflaged objects** in visually complex scenes where objects **blend into the background**. Classical image processing is often insufficient because **texture and color statistics** of foreground and background are highly similar. We therefore employ **CNN-based segmentation** strengthened by **attention mechanisms** to emphasize informative spatial locations and suppress clutter.
 
-**Repository role:** the study was implemented as **TensorFlow / Keras Jupyter notebooks** (with ResNet-50 backbones, optional CLAHE, Albumentations augmentation, and K-fold training). This README and the `docs/` directory explain the **experiment flow**, **model ideas**, and **how to run** the notebooks locally.
+**Repository role:** the study was originally implemented as **TensorFlow / Keras Jupyter notebooks** (with ResNet-50 backbones, optional CLAHE, Albumentations augmentation, and K-fold training). A **modular script-based pipeline** under `src/` now complements the notebooks (notebooks are unchanged and remain the archival record). This README and the `docs/` directory explain the **experiment flow**, **model ideas**, and **how to run** both workflows.
 
 ## Problem definition
 
@@ -70,12 +70,51 @@ Summary table and interpretation: [`docs/RESULTS.md`](docs/RESULTS.md).
 
 ## How to run
 
+### Notebooks (archival / original experiments)
+
 1. Install Python 3.10+ and create a virtual environment.
 2. `pip install -r requirements.txt`
 3. Download **ACD1K** and set notebook `PATH` variables to your local split.
 4. Launch Jupyter and run the appropriate notebook (see **Repository structure** below).
 
+### Scripts (modular pipeline)
+
+See **Script-based Usage** below for `train` / `evaluate` / `predict` commands.
+
 Full checklist: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+
+## Script-based Usage
+
+Run commands from the **repository root** (the directory that contains the `src` folder).
+
+### Install
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -U pip
+pip install -r requirements.txt
+```
+
+### Train
+
+```bash
+python -m src.training.train --config config/paper_attention_unet_clahe_adamax.yaml
+```
+
+### Evaluate
+
+```bash
+python -m src.evaluation.evaluate --config config/paper_attention_unet_clahe_adamax.yaml --checkpoint checkpoints/attention_unet_paper.keras --split test
+```
+
+### Predict
+
+```bash
+python -m src.evaluation.predict --config config/paper_attention_unet_clahe_adamax.yaml --checkpoint checkpoints/attention_unet_paper.keras --input path/to/images/ --output outputs/predictions
+```
+
+Paper-oriented configs also include [`config/paper_attention_unetpp_adam.yaml`](config/paper_attention_unetpp_adam.yaml). See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for **notebook vs script** differences and migration notes.
 
 ## Repository structure
 
@@ -85,7 +124,9 @@ Full checklist: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 ├── CITATION.cff              # Machine-readable citation metadata
 ├── requirements.txt        # Python dependencies for notebooks
 ├── config/
-│   └── example_config.yaml   # Example hyperparameters / paths
+│   ├── example_config.yaml
+│   ├── paper_attention_unet_clahe_adamax.yaml
+│   └── paper_attention_unetpp_adam.yaml
 ├── docs/                     # Detailed documentation (English)
 │   ├── DATASET.md
 │   ├── MODEL_ARCHITECTURE.md
@@ -95,7 +136,12 @@ Full checklist: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 │   ├── RESULTS.md
 │   └── REPRODUCIBILITY.md
 ├── src/
-│   └── experiment_guide.py   # Maps experiment code to notebooks (no TF imports)
+│   ├── data/                 # Dataset + preprocessing
+│   ├── models/               # Attention U-Net / U-Net++ builders
+│   ├── training/             # train.py, losses, metrics, callbacks
+│   ├── evaluation/         # evaluate.py, predict.py, visualization
+│   ├── utils/                # config, seed, paths
+│   └── experiment_guide.py   # Notebook + script navigation (no TF imports)
 ├── mimariler/                # Architecture / flow diagrams (PNG)
 ├── checkpoints/              # Local weight saves (gitignored patterns)
 ├── outputs/                  # Local predictions / metrics / figures (gitignored patterns)

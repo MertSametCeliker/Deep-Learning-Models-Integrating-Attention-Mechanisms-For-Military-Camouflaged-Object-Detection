@@ -1,18 +1,33 @@
-# Example configuration aligned with docs/REPRODUCIBILITY.md.
-# Note: Current experiments are driven inside Jupyter notebooks; this file
-# is a reference for paths and hyperparameters when porting to a script.
+# Example configuration for the script-based pipeline (`python -m src.training.train --config ...`).
+# ``image_size`` is ``[height, width]`` (see ``src/data/preprocessing.py``).
 
-dataset_path: "dataset" # or a local path to ACD1K-style split
+model_name: attention_unet
+backbone: resnet50
+loss: binary_crossentropy
+optimizer: adamax
+learning_rate: 1.0e-5
+dropout: 0.2
+use_clahe: true
+
 image_size: [256, 256]
 batch_size: 32
 epochs: 150
-learning_rate: 1.0e-5
-optimizer: "adamax" # paper Attention U-Net row: adamax; Attention U-Net++ row: adam
-dropout: 0.2
-model_name: "attention_unet_resnet50" # or "attention_unet_plus_plus_resnet50"
-use_clahe: true
-checkpoint_dir: "checkpoints"
-results_dir: "outputs/metrics"
-kfold_splits: 10
-validation_split: 0.2
 seed: 42
+
+dataset_path: dataset
+checkpoint_dir: checkpoints
+checkpoint_filename: model_best.keras
+results_dir: outputs/metrics
+csv_log_filename: training_log.csv
+
+# Encoder freezing (Attention U-Net notebooks); ignored for U-Net++ (see ``unetpp_resnet_trainable``).
+freeze_resnet_layers: 50
+unetpp_resnet_trainable: true
+
+early_stopping_patience: 40
+early_stopping_min_delta: 1.0e-4
+
+checkpoint_monitor: val_loss
+checkpoint_mode: min
+
+include_notebook_aux_metrics: true
