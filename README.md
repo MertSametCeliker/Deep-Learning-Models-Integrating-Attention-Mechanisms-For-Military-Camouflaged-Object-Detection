@@ -25,6 +25,7 @@ Official companion repository for the published study on military camouflaged ob
 ## Table of Contents
 
 - [Article Information](#article-information)
+- [Contributors](#contributors)
 - [Visual Results and Experimental Tables](#visual-results-and-experimental-tables)
 - [Experimental Configuration Summary](#experimental-configuration-summary)
 - [Published Results Summary](#published-results-summary)
@@ -50,6 +51,15 @@ Official companion repository for the published study on military camouflaged ob
 | DOI | [10.31202/ecjse.1747013](https://doi.org/10.31202/ecjse.1747013) |
 | Article Link | [https://dergipark.org.tr/en/pub/ecjse/article/1747013](https://dergipark.org.tr/en/pub/ecjse/article/1747013) |
 | Authors | Nilgün Şengöz, Gül Karaman, Mert Samet Çeliker, Nazmi Yücel Çan |
+
+## Contributors
+
+Research and publication contributors (same order as the article):
+
+- Nilgün Şengöz  
+- Gül Karaman  
+- Mert Samet Çeliker  
+- Nazmi Yücel Çan  
 
 ## Visual Results and Experimental Tables
 
