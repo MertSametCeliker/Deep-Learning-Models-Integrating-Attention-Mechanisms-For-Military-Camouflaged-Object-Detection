@@ -20,7 +20,6 @@ checkpoint_filename: model_best.keras
 results_dir: outputs/metrics
 csv_log_filename: training_log.csv
 
-# Encoder freezing (Attention U-Net notebooks); ignored for U-Net++ (see ``unetpp_resnet_trainable``).
 freeze_resnet_layers: 50
 unetpp_resnet_trainable: true
 

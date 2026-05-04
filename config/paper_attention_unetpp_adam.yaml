@@ -1,5 +1,4 @@
-# Paper-aligned Attention U-Net++ row (Adam). Matches ``att-unet++-adam-*-clahesiz*.ipynb`` style runs:
-# CLAHE off in those notebooks; focal cross-entropy loss; lr 1e-5; dropout 0.2 in filename.
+# Paper-aligned Attention U-Net++ row (Adam). Matches ``att-unet++-adam-*-clahesiz*.ipynb`` style runs.
 
 model_name: attention_unet_plus_plus
 backbone: resnet50

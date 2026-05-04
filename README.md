@@ -1,157 +1,194 @@
-# Deep Learning Models Integrating Attention Mechanisms for Military Camouflaged Object Detection
+# Deep Learning Models Integrating Attention Mechanisms For Military Camouflaged Object Detection
 
-Official companion repository for experiments on **camouflaged military object detection and segmentation** using **attention-enhanced deep convolutional networks** on the **ACD1K** dataset.
+Official companion repository for the published study on military camouflaged object detection and segmentation using attention-enhanced deep learning models on the ACD1K dataset.
 
-## Article information
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![TensorFlow / Keras](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-2.12--2.18-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.x-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Deep Learning](https://img.shields.io/badge/Deep%20Learning-Semantic%20Segmentation-9333ea.svg)](https://github.com/gulkaraman/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection)
+[![Scopus](https://img.shields.io/badge/Indexed%20in-Scopus-004F9F.svg)](https://www.scopus.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-| Field | Detail |
-|--------|--------|
-| **Title** | Deep Learning Models Integrating Attention Mechanisms For Military Camouflaged Object Detection |
-| **Journal** | El-Cezeri Journal of Science and Engineering |
-| **Year / Volume / Issue** | 2026, Volume 13, Issue 2 |
-| **Pages** | 146–160 |
-| **DOI** | [10.31202/ecjse.1747013](https://doi.org/10.31202/ecjse.1747013) |
-| **Publisher page** | [DergiPark article 1747013](https://dergipark.org.tr/en/pub/ecjse/article/1747013) |
+**Repository:** [github.com/gulkaraman/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection](https://github.com/gulkaraman/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection)
 
-## Overview
+## Highlights
 
-This work addresses **detection and pixel-wise segmentation** of **military camouflaged objects** in visually complex scenes where objects **blend into the background**. Classical image processing is often insufficient because **texture and color statistics** of foreground and background are highly similar. We therefore employ **CNN-based segmentation** strengthened by **attention mechanisms** to emphasize informative spatial locations and suppress clutter.
+- Published in a **Scopus-indexed** journal (*El-Cezeri Journal of Science and Engineering*)
+- Focused on **military camouflaged object detection and segmentation**
+- Uses the **ACD1K Adaptive Camouflage Dataset** (not bundled; configure local paths)
+- Evaluates **Attention-ResUNet** and **Attention-ResUNet++** style architectures (ResNet-50 encoder with attention; see notebooks and `src/models/`)
+- Includes **CLAHE** and **non-CLAHE** experimental settings
+- Compares **Adam**, **Adamax**, and **Adadelta** optimizers (plus dropout ablations in notebooks)
+- Provides **notebook-based** experiments and a **script-based** modular pipeline under `src/`
 
-**Repository role:** the study was originally implemented as **TensorFlow / Keras Jupyter notebooks** (with ResNet-50 backbones, optional CLAHE, Albumentations augmentation, and K-fold training). A **modular script-based pipeline** under `src/` now complements the notebooks (notebooks are unchanged and remain the archival record). This README and the `docs/` directory explain the **experiment flow**, **model ideas**, and **how to run** both workflows.
+## Table of Contents
 
-## Problem definition
+- [Article Information](#article-information)
+- [Visual Results and Experimental Tables](#visual-results-and-experimental-tables)
+- [Experimental Configuration Summary](#experimental-configuration-summary)
+- [Published Results Summary](#published-results-summary)
+- [Methodology](#methodology)
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Reproducibility](#reproducibility)
+- [Citation](#citation)
+- [Acknowledgments](#acknowledgments)
+- [Turkish Summary](#turkish-summary)
 
-Camouflaged military objects are designed to **minimize visual saliency**. Segmentation is challenging because:
+## Article Information
 
-- boundaries are low-contrast,
-- global appearance mimics natural surroundings,
-- small annotation errors or class imbalance can distort naive accuracy.
+| Field | Details |
+| --- | --- |
+| Title | Deep Learning Models Integrating Attention Mechanisms For Military Camouflaged Object Detection |
+| Journal | El-Cezeri Journal of Science and Engineering |
+| Indexing | Scopus-indexed |
+| Year | 2026 |
+| Volume / Issue | 13(2) |
+| Pages | 146–160 |
+| DOI | [10.31202/ecjse.1747013](https://doi.org/10.31202/ecjse.1747013) |
+| Article Link | [https://dergipark.org.tr/en/pub/ecjse/article/1747013](https://dergipark.org.tr/en/pub/ecjse/article/1747013) |
+| Authors | Nilgün Şengöz, Gül Karaman, Mert Samet Çeliker, Nazmi Yücel Çan |
 
-We frame the task as **binary semantic segmentation**: predict a mask indicating the camouflaged object at each pixel.
+## Visual Results and Experimental Tables
 
-## Dataset
+The figures below are **exported result tables and augmentation examples** from the study materials. **Numerical values are read directly from the images**; for authoritative typesetting, refer to the [published PDF](https://dergipark.org.tr/en/pub/ecjse/article/1747013).
 
-We use the **ACD1K Adaptive Camouflage Dataset**. The dataset is **not redistributed** here. See [`docs/DATASET.md`](docs/DATASET.md) for acquisition notes, recommended folder layout, and how notebook paths map to your disk.
+### Table 3: Attention-ResUNet without CLAHE
+
+![Table 3 - Attention-ResUNet without CLAHE](docs/assets/readme/table_3_attention_resunet_without_clahe.png)
+
+This table presents the metric results of the **Attention-ResUNet** model **without CLAHE** preprocessing under **Adam**, **Adamax**, and **Adadelta** optimizers with **different dropout rates**.
+
+### Table 4: Attention-ResUNet with CLAHE
+
+![Table 4 - Attention-ResUNet with CLAHE](docs/assets/readme/table_4_attention_resunet_with_clahe.png)
+
+This table presents the **Attention-ResUNet** results after applying **CLAHE** preprocessing. It helps evaluate how **contrast enhancement** affects segmentation and classification-related metrics.
+
+### Tables 5 and 6: Attention-ResUNet++ with and without CLAHE
+
+![Tables 5 and 6 - Attention-ResUNet++ results](docs/assets/readme/table_5_6_attention_resunetpp_results.png)
+
+These tables summarize the **Attention-ResUNet++** metric results for both **non-CLAHE** and **CLAHE-based** experimental settings.
+
+### Data Augmentation Examples
+
+![Data augmentation examples](docs/assets/readme/augmentation_examples.png)
+
+This figure shows **original image–mask pairs** and **augmented samples** used to increase data diversity during training.
+
+## Experimental Configuration Summary
+
+| Model | Preprocessing | Optimizers | Dropout Rates | Key Evaluation Metrics |
+| --- | --- | --- | --- | --- |
+| Attention-ResUNet | With and without CLAHE | Adam, Adamax, Adadelta | 0.2, 0.5 | Accuracy, AUC, Dice, F1-score, IoU, MCC, Mean IoU, Precision, Recall |
+| Attention-ResUNet++ | With and without CLAHE | Adam, Adamax, Adadelta | 0.2, 0.5 | Accuracy, AUC, Dice, F1-score, IoU, MCC, Mean IoU, Precision, Recall |
+
+## Published Results Summary
+
+Headline values below match the **paper’s highlighted comparisons** (see `docs/RESULTS.md`). **Do not** treat every notebook row as identical to these headline figures—full ablations are in the experimental tables above.
+
+| Model | Best Highlighted Configuration | Accuracy | IoU | Interpretation |
+| --- | --- | ---: | ---: | --- |
+| Attention-ResUNet | CLAHE + Adamax + learning rate 1e-5 + dropout 0.2 | 96.88% | 92.01% | Stronger for **segmentation-focused** usage due to high **IoU** |
+| Attention-ResUNet++ | Adam-based **reported** configuration in the paper | 98.32% | 82.09% | Stronger for **overall accuracy–oriented** evaluation |
 
 ## Methodology
 
-1. Load paired RGB images and segmentation masks.
-2. Preprocess (resize, optional **CLAHE**, normalize, binarize masks).
-3. Train **Attention U-Net** or **Attention U-Net++** with a **ResNet-50** encoder.
-4. Optimize with **Adamax** or **Adam** (and other ablations in notebook filenames).
-5. Evaluate with **accuracy, precision, recall, F1, and IoU** (plus auxiliary metrics in code—see [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md)).
+### Dataset
 
-## Model architectures
+The experiments use the **ACD1K (Adaptive Camouflage Dataset)** for paired **RGB images** and **pixel-wise masks**. The raw dataset is **not redistributed** in this repository; see `docs/DATASET.md` for folder layout and acquisition notes.
 
-- **Attention U-Net + ResNet-50:** deep encoder features with **U-shaped** decoding; **attention gates** on skip connections help **suppress irrelevant background** activations.
-- **Attention U-Net++ + ResNet-50:** **nested / dense skip** pathways enrich multi-scale fusion; combined with attention for **selective feature integration**.
+### Preprocessing
 
-Details and file mapping: [`docs/MODEL_ARCHITECTURE.md`](docs/MODEL_ARCHITECTURE.md).
+Images are resized and normalized; masks are binarized. **CLAHE** in the LAB colour space is applied in selected runs to improve local contrast (see `docs/PREPROCESSING.md` and `src/data/preprocessing.py`). Notebooks may include additional **Albumentations** augmentations (see figure above).
 
-## Preprocessing
+### Model Architectures
 
-- **CLAHE** in LAB space improves **local contrast**, which can make **weak boundaries** slightly more separable before CNN analysis.
-- Resizing, intensity scaling, mask thresholding, and optional **Albumentations** geometric augmentation are documented in [`docs/PREPROCESSING.md`](docs/PREPROCESSING.md).
+**Attention-ResUNet** denotes a ResNet-50 encoder with an attention-augmented U-shaped decoder (`att unet *.ipynb`, `src/models/attention_unet.py`). **Attention-ResUNet++** denotes the nested skip variant with attention (`att-unet++*.ipynb`, `src/models/attention_unet_plus_plus.py`). Diagrams in `mimariler/` illustrate the high-level topology.
 
-## Training configuration
+### Training Strategy
 
-Hyperparameters (including **Adamax**, **Adam**, **learning rate 1e-5**, **dropout 0.2**) are documented with a **paper vs notebook** split in [`docs/TRAINING.md`](docs/TRAINING.md).
+Training is implemented in **TensorFlow / Keras** with experiment-specific optimisers and dropout. Notebooks historically include **K-fold** and rich callback logging; the **script pipeline** (`src/training/train.py`) trains on explicit `train/` and `val/` splits from YAML—see `docs/TRAINING.md` and `docs/REPRODUCIBILITY.md` for differences.
 
-## Evaluation metrics
+### Evaluation Metrics
 
-Segmentation performance is reported using **accuracy, precision, recall, F1-score, and IoU**. IoU is particularly important because it reflects **spatial overlap** quality, not only dominant-class pixel correctness. See [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md).
+Models are evaluated with **Accuracy, Precision, Recall, F1-score, IoU, Dice**, and additional notebook metrics such as **AUC, MCC, Mean IoU** (`docs/EVALUATION_METRICS.md`, `src/training/metrics.py`). **IoU** is particularly informative for **mask overlap** quality in camouflaged segmentation.
 
-## Experimental results (paper)
+## Project Structure
 
-Summary table and interpretation: [`docs/RESULTS.md`](docs/RESULTS.md).
+```text
+.
+├── README.md
+├── LICENSE
+├── CITATION.cff
+├── requirements.txt
+├── .gitignore
+├── config/
+├── docs/
+│   ├── assets/readme/          # README figures (tables, augmentation, pipeline.svg)
+│   └── …                       # DATASET, MODEL_ARCHITECTURE, TRAINING, etc.
+├── src/                        # Script-based training & evaluation
+├── mimariler/                  # Architecture diagrams (PNG)
+├── checkpoints/                # Local weights (gitignored patterns; .gitkeep only)
+├── outputs/                    # Local metrics / predictions / figures (.gitkeep placeholders)
+├── att unet *.ipynb            # Attention-ResUNet experiment notebooks
+└── att-unet++*.ipynb           # Attention-ResUNet++ experiment notebooks
+```
 
-- **Attention U-Net + CLAHE + Adamax + lr 1e-5 + dropout 0.2:** Accuracy **96.88%**, IoU **92.01%**.
-- **Attention U-Net++ + Adam:** Accuracy **98.32%**, IoU **82.09%**.
+## Installation
 
-## How to run
-
-### Notebooks (archival / original experiments)
-
-1. Install Python 3.10+ and create a virtual environment.
-2. `pip install -r requirements.txt`
-3. Download **ACD1K** and set notebook `PATH` variables to your local split.
-4. Launch Jupyter and run the appropriate notebook (see **Repository structure** below).
-
-### Scripts (modular pipeline)
-
-See **Script-based Usage** below for `train` / `evaluate` / `predict` commands.
-
-Full checklist: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-
-## Script-based Usage
-
-Run commands from the **repository root** (the directory that contains the `src` folder).
-
-### Install
+```bash
+git clone https://github.com/gulkaraman/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection.git
+cd Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection
+```
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate
+```
+
+**Windows (PowerShell):** `.\.venv\Scripts\Activate.ps1`  
+**macOS / Linux:** `source .venv/bin/activate`
+
+```bash
 pip install -U pip
 pip install -r requirements.txt
 ```
 
-### Train
+## Usage
+
+### Notebook-based usage
+
+1. Install dependencies and launch Jupyter.  
+2. Open the relevant `att unet *.ipynb` or `att-unet++*.ipynb` notebook.  
+3. Set dataset `PATH` variables to your local **ACD1K** split.  
+4. Run cells sequentially.
+
+### Script-based usage
+
+From the repository root:
 
 ```bash
 python -m src.training.train --config config/paper_attention_unet_clahe_adamax.yaml
 ```
 
-### Evaluate
-
 ```bash
 python -m src.evaluation.evaluate --config config/paper_attention_unet_clahe_adamax.yaml --checkpoint checkpoints/attention_unet_paper.keras --split test
 ```
 
-### Predict
-
 ```bash
-python -m src.evaluation.predict --config config/paper_attention_unet_clahe_adamax.yaml --checkpoint checkpoints/attention_unet_paper.keras --input path/to/images/ --output outputs/predictions
+python -m src.evaluation.predict --config config/paper_attention_unet_clahe_adamax.yaml --checkpoint checkpoints/attention_unet_paper.keras --input path/to/images --output outputs/predictions
 ```
 
-Paper-oriented configs also include [`config/paper_attention_unetpp_adam.yaml`](config/paper_attention_unetpp_adam.yaml). See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for **notebook vs script** differences and migration notes.
+## Reproducibility
 
-## Repository structure
-
-```text
-.
-├── README.md                 # This file
-├── CITATION.cff              # Machine-readable citation metadata
-├── requirements.txt        # Python dependencies for notebooks
-├── config/
-│   ├── example_config.yaml
-│   ├── paper_attention_unet_clahe_adamax.yaml
-│   └── paper_attention_unetpp_adam.yaml
-├── docs/                     # Detailed documentation (English)
-│   ├── DATASET.md
-│   ├── MODEL_ARCHITECTURE.md
-│   ├── PREPROCESSING.md
-│   ├── TRAINING.md
-│   ├── EVALUATION_METRICS.md
-│   ├── RESULTS.md
-│   └── REPRODUCIBILITY.md
-├── src/
-│   ├── data/                 # Dataset + preprocessing
-│   ├── models/               # Attention U-Net / U-Net++ builders
-│   ├── training/             # train.py, losses, metrics, callbacks
-│   ├── evaluation/         # evaluate.py, predict.py, visualization
-│   ├── utils/                # config, seed, paths
-│   └── experiment_guide.py   # Notebook + script navigation (no TF imports)
-├── mimariler/                # Architecture / flow diagrams (PNG)
-├── checkpoints/              # Local weight saves (gitignored patterns)
-├── outputs/                  # Local predictions / metrics / figures (gitignored patterns)
-├── att unet *.ipynb          # Attention U-Net experiments (ResNet-50)
-└── att-unet++*.ipynb         # Attention U-Net++ experiments (ResNet-50)
-```
+- **Notebooks** preserve the original experiment archive (optimiser / dropout / CLAHE naming in filenames).  
+- **Scripts** mirror core training logic but may differ in **data split** and **K-fold** behaviour—read `docs/REPRODUCIBILITY.md`.  
+- **Paper headline metrics** in *Published Results Summary* are fixed reporting values; reproducing them requires the official dataset setup and matching protocol.
 
 ## Citation
-
-If you use this code or these experiment details, please cite the article:
 
 ```bibtex
 @article{Sengoz2026CamouflagedObjectDetection,
@@ -166,27 +203,12 @@ If you use this code or these experiment details, please cite the article:
 }
 ```
 
-## Authors
+Machine-readable metadata: `CITATION.cff`.
 
-- Nilgün Şengöz  
-- Gül Karaman  
-- Mert Samet Çeliker  
-- Nazmi Yücel Çan  
+## Acknowledgments
 
-(Affiliations as listed in the published article.)
+We would like to thank our supervisor, co-authors, and colleagues for their valuable support and contributions throughout this research.
 
-## Acknowledgement
+## Turkish Summary
 
-We would like to thank all contributors, supervisors, and colleagues who supported this research.
-
-## License / usage note
-
-- **Dataset:** ACD1K is subject to its **original license**; do not redistribute bundled data via this repository.
-- **Weights:** pretrained or fine-tuned model files can be large; **do not commit** them to Git. Use `checkpoints/` locally (see `.gitignore`).
-- **Code license:** unless a separate `LICENSE` file is added by the authors, all rights are reserved; contact the authors for terms of reuse beyond academic citation norms.
-
----
-
-## Türkçe kısa özet
-
-Bu depo, **kamufle askerî nesnelerin** görüntüde **tespit ve segmentasyonu** için **dikkat mekanizmalarıyla güçlendirilmiş derin öğrenme** modellerini (ResNet-50 tabanlı **Attention U-Net** ve **Attention U-Net++**) **ACD1K** veri seti üzerinde inceleyen çalışmanın **not defteri tabanlı** kodlarını ve **deney/dokümantasyon** kılavuzunu sunar. Ayrıntılı açıklamalar için yukarıdaki İngilizce bölümler ve `docs/` klasörüne bakınız.
+Bu çalışma, askeri kamufle nesnelerin tespiti ve segmentasyonu için attention mekanizmalarıyla güçlendirilmiş derin öğrenme modellerini değerlendirmektedir. ACD1K veri seti üzerinde Attention-ResUNet ve Attention-ResUNet++ mimarileri incelenmiş; CLAHE ve CLAHE'siz deneyler karşılaştırılmıştır. Çalışma, Scopus'ta indekslenen El-Cezeri Journal of Science and Engineering dergisinde yayımlanmıştır.
