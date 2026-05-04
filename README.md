@@ -6,11 +6,11 @@ Official companion repository for the published study on military camouflaged ob
 [![TensorFlow / Keras](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-2.12--2.18-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.x-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
-[![Deep Learning](https://img.shields.io/badge/Deep%20Learning-Semantic%20Segmentation-9333ea.svg)](https://github.com/gulkaraman/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection)
+[![Deep Learning](https://img.shields.io/badge/Deep%20Learning-Semantic%20Segmentation-9333ea.svg)](https://github.com/MertSametCeliker/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection)
 [![Scopus](https://img.shields.io/badge/Indexed%20in-Scopus-004F9F.svg)](https://www.scopus.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Repository:** [github.com/gulkaraman/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection](https://github.com/gulkaraman/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection)
+**Repository:** [github.com/MertSametCeliker/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection](https://github.com/MertSametCeliker/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection)
 
 ## Highlights
 
@@ -141,7 +141,7 @@ Models are evaluated with **Accuracy, Precision, Recall, F1-score, IoU, Dice**, 
 ## Installation
 
 ```bash
-git clone https://github.com/gulkaraman/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection.git
+git clone https://github.com/MertSametCeliker/Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection.git
 cd Deep-Learning-Models-Integrating-Attention-Mechanisms-For-Military-Camouflaged-Object-Detection
 ```
 
