@@ -1,0 +1,18 @@
+# Example configuration aligned with docs/REPRODUCIBILITY.md.
+# Note: Current experiments are driven inside Jupyter notebooks; this file
+# is a reference for paths and hyperparameters when porting to a script.
+
+dataset_path: "dataset" # or a local path to ACD1K-style split
+image_size: [256, 256]
+batch_size: 32
+epochs: 150
+learning_rate: 1.0e-5
+optimizer: "adamax" # paper Attention U-Net row: adamax; Attention U-Net++ row: adam
+dropout: 0.2
+model_name: "attention_unet_resnet50" # or "attention_unet_plus_plus_resnet50"
+use_clahe: true
+checkpoint_dir: "checkpoints"
+results_dir: "outputs/metrics"
+kfold_splits: 10
+validation_split: 0.2
+seed: 42
